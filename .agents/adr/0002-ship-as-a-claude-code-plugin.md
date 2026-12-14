@@ -51,3 +51,13 @@ On Codex 0.161.0, the `@mattpocock` marketplace install loads the promoted model
 `@mattpocock` is now the lead route on Codex, Copilot and VS Code, at the cost of a one-time opt-in on Copilot. Claude Code stays on `claude-plugins-official`, as in the 2026-08-05 update, because it auto-updates by default and needs no `marketplace add`.
 
 The version invariant above now applies to every managed route. `npm run version` already keeps it by running `scripts/sync-plugin-version.mjs`. `marketplace.json` has no `version` field, so it can't drift.
+
+## Update, 2026-12-14: the Forgejo fork
+
+This repo is now `platnub/skills-forgejo`, a fork whose skills target Forgejo. The plugin is renamed `mattpocock-skills-forgejo` and the marketplace `skills-forgejo`, so the fork can't be mistaken for upstream's `mattpocock-skills@mattpocock`, and the two can't collide on one machine.
+
+Claude Code no longer installs from `claude-plugins-official`, because that listing points at upstream. It installs from this repo's own marketplace like every other managed route, which makes `.claude-plugin/marketplace.json` the primary path here and not the fallback the 2026-08-05 update describes. Auto-update is off by default for a marketplace that isn't Anthropic's, so the install block carries a one-time opt-in.
+
+`package.json` keeps the name `mattpocock-skills`. It is private, every changeset keys on it, and renaming it would make each changeset merged from upstream fail.
+
+Verified 2026-12-14, on Claude Code 2.1.346: `claude plugin validate . --strict` passes, and `marketplace add` then `install mattpocock-skills-forgejo@skills-forgejo` loads the 27 promoted skills.

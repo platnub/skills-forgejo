@@ -1,13 +1,13 @@
 {
-  "name": "mattpocock-skills",
+  "name": "mattpocock-skills-forgejo",
   "version": "1.3.2",
-  "description": "Matt Pocock's agent skills for real engineering: grilling, spec/ticket flows, TDD, code review, domain modelling and more. Plug-and-play, not vibe coding.",
+  "description": "Forgejo fork of Matt Pocock's agent skills for real engineering: grilling, spec/ticket flows, TDD, code review, domain modelling and more. Issues, pull requests and CI secrets go through Forgejo and the fj CLI.",
   "author": {
     "name": "Matt Pocock",
     "url": "https://www.aihero.dev"
   },
   "homepage": "https://www.aihero.dev/s/skills-newsletter",
-  "repository": "https://github.com/mattpocock/skills",
+  "repository": "https://github.com/platnub/skills-forgejo",
   "license": "MIT",
   "keywords": [
     "engineering",
@@ -16,7 +16,8 @@
     "code-review",
     "grilling",
     "domain-modeling",
-    "productivity"
+    "productivity",
+    "forgejo"
   ],
   "skills": [
     "./skills/engineering/ask-matt",
