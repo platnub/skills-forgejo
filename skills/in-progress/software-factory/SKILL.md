@@ -65,12 +65,12 @@ Add one automated trigger at a time, throttled at first (one bug report in ten, 
 
 Each service is a slot. One product can fill several slots, and one server can host several services. Three designs, side by side:
 
-| Service                | All on GitHub                   | Linear tickets                 | Own tracker              |
+| Service                | All on Forgejo                  | Linear tickets                 | Own tracker              |
 | ---------------------- | ------------------------------- | ------------------------------ | ------------------------ |
-| Ticket tracker         | GitHub Issues                   | Linear                         | own app                  |
+| Ticket tracker         | Forgejo Issues                  | Linear                         | own app                  |
 | Ticket source          | feedback button                 | feedback button, monitor       | feedback button, monitor |
-| Git host               | GitHub                          | GitHub                         | GitHub                   |
-| Orchestrator           | GitHub Actions                  | own server + database          | own app                  |
+| Git host               | Forgejo                         | Forgejo                        | Forgejo                  |
+| Orchestrator           | Forgejo Actions                 | own server + database          | own app                  |
 | Runner                 | Actions runner                  | Actions, E2B, Daytona or a VPS | own app, or sandboxes    |
 | Observability platform | none: Actions run pages suffice | an LLM tracing platform        | own app                  |
 

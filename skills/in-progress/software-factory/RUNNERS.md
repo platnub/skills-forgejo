@@ -18,10 +18,11 @@ Runner choice is per run: a cheap CI runner for review runs and a microVM for im
 
 A fresh VM or pod per CI job, started by the git host's own workflow engine; the agent CLI is one step in the job. The orchestrator starts a run with a workflow trigger (issue, PR, schedule, manual dispatch), and a concurrency group keeps two runs off the same ticket. Hosted runners are disposable by construction; self-hosted runners get there through an ephemeral mode, one pod per job, deleted after. Cost is per minute.
 
-**Pick it when** the git host is GitHub or GitLab and every trigger is a git host event or a clock: the workflow file is the orchestrator and the run page is the observability platform, so one product fills three slots.
+**Pick it when** the git host is Forgejo, GitHub or GitLab and every trigger is a git host event or a clock: the workflow file is the orchestrator and the run page is the observability platform, so one product fills three slots.
 
 Starting points:
-- [GitHub Actions](https://docs.github.com/en/actions/reference/limits): the default for an all-GitHub factory; [pricing](https://docs.github.com/en/billing/reference/actions-runner-pricing).
+- [Forgejo Actions](https://forgejo.org/docs/latest/user/actions/overview/): the default for an all-Forgejo factory; the operator hosts [Forgejo Runner](https://forgejo.org/docs/latest/admin/actions/), which has an ephemeral mode.
+- [GitHub Actions](https://docs.github.com/en/actions/reference/limits): the counterpart for a factory on GitHub; [pricing](https://docs.github.com/en/billing/reference/actions-runner-pricing).
 - [Claude Code GitHub Action](https://code.claude.com/docs/en/github-actions): Claude Code as a workflow step.
 - [GitLab hosted runners](https://docs.gitlab.com/ci/runners/hosted_runners/linux/): an ephemeral VM per job.
 - [Actions Runner Controller](https://docs.github.com/en/actions/concepts/runners/actions-runner-controller): self-hosted, one ephemeral pod per job on the user's Kubernetes.

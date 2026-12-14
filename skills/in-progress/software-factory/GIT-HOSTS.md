@@ -8,9 +8,9 @@
 
 The git host bundled with a ticket tracker, a CI system that serves as orchestrator, and hosted runners, all sharing one event stream and one permission model. One product fills git host, ticket tracker, orchestrator and runner, and its CI run pages often cover the observability platform too. Every PR, review, label and check event is both a webhook and a native trigger, so this type has the richest trigger catalogue.
 
-**Pick it when** the factory starts small, the code already lives there, or the user wants one bill and one login. This is the "All on GitHub" design in [SKILL.md](SKILL.md). The vendors also ship their own agents, which either compete with the user's runs or slot in as one of them.
+**Pick it when** the factory starts small, the code already lives there, or the user wants one bill and one login. The vendors also ship their own agents, which either compete with the user's runs or slot in as one of them.
 
-- [GitHub](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api): the default; Issues, Actions, Apps and the largest integration ecosystem.
+- [GitHub](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api): Issues, Actions, Apps and the largest integration ecosystem.
 - [GitLab](https://about.gitlab.com/pricing/): issues, merge requests, CI/CD and runners in one product, SaaS or self-managed.
 
 ### Suite git hosts
@@ -27,9 +27,9 @@ A git host sold as one module of a wider suite, where the ticket tracker is a si
 
 A git host the user runs on their own infrastructure, often beside the orchestrator and runners on the same network. The operator sets the rate limits, so the ceiling is the hardware. The user owns upgrades, backups and uptime for every slot it fills.
 
-**Pick it when** code must stay on-premises or air-gapped, the user wants zero per-seat cost, or a SaaS API budget throttles a busy factory. Forgejo and Gitea suit small teams and bundle issues plus GitHub-Actions-compatible CI; GitLab self-managed and GitHub Enterprise Server suit organisations and keep their Apps and service accounts.
+**Pick it when** code must stay on-premises or air-gapped, the user wants zero per-seat cost, or a SaaS API budget throttles a busy factory. Forgejo and Gitea suit small teams and bundle issues plus GitHub-Actions-compatible CI; GitLab self-managed and GitHub Enterprise Server suit organisations and keep their Apps and service accounts. One Forgejo instance filling ticket tracker, git host and orchestrator is the "All on Forgejo" design in [SKILL.md](SKILL.md).
 
-- [Forgejo](https://forgejo.org/2026-10-release-v17-0/): community-governed, lightweight, with Forgejo Actions.
+- [Forgejo](https://forgejo.org/2026-10-release-v17-0/): the default; community-governed, lightweight, with Forgejo Actions.
 - [Gitea](https://about.gitea.com/): lightweight with Gitea Actions; also sold managed.
 - [GitLab self-managed](https://about.gitlab.com/install/) and [GitHub Enterprise Server](https://docs.github.com/en/enterprise-server@latest): the full platforms on the user's own infrastructure.
 
@@ -46,7 +46,7 @@ Git hosts whose review model departs from the branch-and-PR shape: per-commit pa
 
 New git hosts built around agents as the main authors: high commit throughput, server-side reads in place of clones, and per-agent attribution. The whole type is early (as of 2026-10), so gates and rate limits may be unpublished: ask the vendor.
 
-**Pick it when** the factory runs many concurrent runs against one large repository and clone time or API limits dominate. Pilot one on a mirror of a single repository, keeping GitHub as the fallback.
+**Pick it when** the factory runs many concurrent runs against one large repository and clone time or API limits dominate. Pilot one on a mirror of a single repository, keeping Forgejo as the fallback.
 
 - [Cursor Origin](https://cursor.com/origin): from the Graphite team, with GitHub sync and signed PR, review and push webhooks.
 - [GitLab next-gen SCM](https://about.gitlab.com/blog/gitlab-next-gen-scm/): rebuilt GitLab backend with clone-free agent APIs.
@@ -78,7 +78,7 @@ The fastest to go stale: beta and preview status (the whole agent-native and git
 
 Verify each still holds before the design relies on it.
 
-- **GitHub `GITHUB_TOKEN` ends chains.** Events caused by the built-in Actions token start no new workflow runs (except `workflow_dispatch` and `repository_dispatch`), so a run pushing with it silently stops the next run. Give runs a GitHub App identity from day one.
+- **Forgejo's automatic token ends chains.** A change authored with the automatic Actions token (`FORGEJO_TOKEN`) triggers no workflow, so a run pushing with it silently stops the next run. Give runs a dedicated bot account and its access token from day one. GitHub's `GITHUB_TOKEN` has the same trap (except for `workflow_dispatch` and `repository_dispatch`); there the fix is a GitHub App identity.
 - **Gates often sit behind a paid plan.** As of 2026-10, GitHub rulesets on private repositories need Pro, Team or Enterprise, GitLab approval rules need Premium, and enforced Bitbucket merge checks need Premium.
 - **Rate limits are per identity, and the bot's type changes them.** As of 2026-10, a GitHub App installation gets 5,000 requests/hour against 1,000 for `GITHUB_TOKEN`; Bitbucket user tokens stay at the base rate while access tokens scale; Azure DevOps raises a bot's budget with its access level.
 - **Suite trackers mean two event streams.** The orchestrator joins git host and ticket tracker events itself.
